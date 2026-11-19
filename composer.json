@@ -1,0 +1,63 @@
+{
+    "name": "qasimha/module-payment",
+    "description": "Qasimha pay-in-instalments payment method for Magento Open Source and Adobe Commerce 2.4.4+: hosted checkout, webhooks, refunds and on-site instalment messaging.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "payment",
+        "bnpl",
+        "instalments",
+        "qasimha"
+    ],
+    "homepage": "https://github.com/qasimha/magento2",
+    "support": {
+        "issues": "https://github.com/qasimha/magento2/issues",
+        "source": "https://github.com/qasimha/magento2"
+    },
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
+        "ext-json": "*",
+        "qasimha/php-sdk": "*"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "magento/magento-coding-standard": "^41.0",
+        "phpunit/phpunit": "^10.5"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../sdks/php"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Qasimha\\Payment\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Qasimha\\Payment\\Test\\": "Test/",
+            "Magento\\Framework\\Component\\": "Test/Support/Stub/Magento/Framework/Component/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "phpcs",
+        "cs:fix": "phpcbf",
+        "lint": "@php dev/lint.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

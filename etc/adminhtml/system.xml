@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="qasimha"
+                   translate="label comment"
+                   type="text"
+                   sortOrder="50"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>Qasimha - Pay in instalments</label>
+                <comment>
+                    Sharia-compliant buy now, pay later for Saudi shoppers.
+                    Keys come from the Qasimha Merchant Portal (Settings, API Keys).
+                </comment>
+                <field id="active"
+                       translate="label"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="environment"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Environment</label>
+                    <source_model>Qasimha\Payment\Model\Config\Source\Environment</source_model>
+                    <comment>
+                        Sandbox uses the sk_test_ key, production the sk_live_ key.
+                        A key that does not match the environment is refused.
+                    </comment>
+                </field>
+                <field id="sandbox_api_key"
+                       translate="label"
+                       type="obscure"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Sandbox API key (sk_test_...)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="environment">sandbox</field>
+                    </depends>
+                </field>
+                <field id="production_api_key"
+                       translate="label"
+                       type="obscure"
+                       sortOrder="40"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Production API key (sk_live_...)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="publishable_key"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="50"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Publishable key (pk_...)</label>
+                    <comment>Loaded by the on-site instalment widget. Never a secret key.</comment>
+                </field>
+                <field id="webhook_secret"
+                       translate="label comment"
+                       type="obscure"
+                       sortOrder="60"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Webhook secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Used to verify the signature of every webhook delivery.</comment>
+                </field>
+                <field id="webhook_url"
+                       translate="label comment"
+                       type="label"
+                       sortOrder="65"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Webhook URL</label>
+                    <frontend_model>Qasimha\Payment\Block\Adminhtml\System\Config\WebhookUrl</frontend_model>
+                    <comment>Register this URL with Qasimha to receive order events.</comment>
+                </field>
+                <field id="title_en"
+                       translate="label"
+                       type="text"
+                       sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Title (English)</label>
+                </field>
+                <field id="title_ar"
+                       translate="label"
+                       type="text"
+                       sortOrder="80"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Title (Arabic)</label>
+                </field>
+                <field id="description_en"
+                       translate="label"
+                       type="textarea"
+                       sortOrder="90"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Description (English)</label>
+                    <comment>Shown under the method at checkout. Leave empty to use the Qasimha default copy.</comment>
+                </field>
+                <field id="description_ar"
+                       translate="label"
+                       type="textarea"
+                       sortOrder="100"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Description (Arabic)</label>
+                    <comment>Shown under the method at checkout. Leave empty to use the Qasimha default copy.</comment>
+                </field>
+                <field id="min_order_total"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="110"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Minimum order total</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <comment>Leave empty to let Qasimha decide from your plans.</comment>
+                </field>
+                <field id="max_order_total"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="120"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Maximum order total</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <comment>Leave empty to let Qasimha decide from your plans.</comment>
+                </field>
+                <field id="allowspecific"
+                       translate="label"
+                       type="allowspecific"
+                       sortOrder="130"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Payment from applicable countries</label>
+                    <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
+                </field>
+                <field id="specificcountry"
+                       translate="label"
+                       type="multiselect"
+                       sortOrder="140"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Payment from specific countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="allowspecific">1</field>
+                    </depends>
+                </field>
+                <field id="show_widget_product"
+                       translate="label"
+                       type="select"
+                       sortOrder="150"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Show instalment widget on product page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_widget_cart"
+                       translate="label"
+                       type="select"
+                       sortOrder="160"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Show instalment widget on cart page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="debug"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="170"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Debug log</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>
+                        Writes API call outcomes to var/log/qasimha.log. Keys and shopper data are never logged.
+                    </comment>
+                </field>
+                <field id="sort_order"
+                       translate="label"
+                       type="text"
+                       sortOrder="180"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Sort order</label>
+                    <validate>validate-number</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="Qasimha\Payment\Block\Widget\ProductSummary"
+                   name="qasimha.widget.product"
+                   template="Qasimha_Payment::widget/summary.phtml"
+                   after="product.info.price"/>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Qasimha\Payment\Block\Widget\Loader"
+                   name="qasimha.widget.loader"
+                   template="Qasimha_Payment::widget/loader.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

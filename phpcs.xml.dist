@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<ruleset name="Qasimha_Payment">
+    <description>Magento Marketplace coding standard for the Qasimha payment module.</description>
+    <arg name="colors"/>
+    <arg value="p"/>
+    <arg name="parallel" value="4"/>
+    <file>.</file>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/.phpunit.cache/*</exclude-pattern>
+    <exclude-pattern>*/dev/*</exclude-pattern>
+    <exclude-pattern>*/view/frontend/web/js/qasimha-widget.js</exclude-pattern>
+    <rule ref="Magento2"/>
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>*/view/frontend/layout/checkout_index_index.xml</exclude-pattern>
+    </rule>
+</ruleset>

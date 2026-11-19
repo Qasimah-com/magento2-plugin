@@ -1,0 +1,16 @@
+{
+    "qasimha_webhook_event": {
+        "column": {
+            "event_id": true,
+            "event_type": true,
+            "order_reference": true,
+            "received_at": true
+        },
+        "index": {
+            "QASIMHA_WEBHOOK_EVENT_ORDER_REFERENCE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

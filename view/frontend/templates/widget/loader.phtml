@@ -1,0 +1,6 @@
+<?php
+/** @var \Qasimha\Payment\Block\Widget\Loader $block */
+?>
+<?php if ($block->isEnabled()): ?>
+    <?= /* @noEscape */ $block->getLoaderHtml() ?>
+<?php endif; ?>

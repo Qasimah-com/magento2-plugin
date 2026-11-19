@@ -1,0 +1,12 @@
+<?php
+/** @var \Qasimha\Payment\Block\Widget\ProductSummary|\Qasimha\Payment\Block\Widget\CartSummary $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($block->isEnabled()): ?>
+    <div class="qasimha-widget-summary">
+        <qasimha-widget type="summary"
+                        amount="<?= $escaper->escapeHtmlAttr($block->getAmount()) ?>"
+                        inline-type="2"
+                        lang="<?= $escaper->escapeHtmlAttr($block->getLanguage()) ?>"></qasimha-widget>
+    </div>
+<?php endif; ?>

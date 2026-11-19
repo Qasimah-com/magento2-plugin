@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <qasimha>
+                <model>QasimhaPaymentFacade</model>
+                <active>0</active>
+                <environment>sandbox</environment>
+                <title_en>Pay in instalments with Qasimha</title_en>
+                <title_ar>ادفع على دفعات مع قسّمها</title_ar>
+                <payment_action>authorize</payment_action>
+                <order_status>pending_payment</order_status>
+                <can_initialize>1</can_initialize>
+                <can_authorize>1</can_authorize>
+                <can_capture>1</can_capture>
+                <can_capture_partial>0</can_capture_partial>
+                <can_refund>1</can_refund>
+                <can_refund_partial_per_invoice>1</can_refund_partial_per_invoice>
+                <can_void>1</can_void>
+                <can_cancel>1</can_cancel>
+                <can_use_checkout>1</can_use_checkout>
+                <can_use_internal>0</can_use_internal>
+                <can_order>0</can_order>
+                <can_review_payment>0</can_review_payment>
+                <can_fetch_transaction_info>0</can_fetch_transaction_info>
+                <is_gateway>1</is_gateway>
+                <is_offline>0</is_offline>
+                <allowspecific>1</allowspecific>
+                <specificcountry>SA</specificcountry>
+                <show_widget_product>1</show_widget_product>
+                <show_widget_cart>1</show_widget_cart>
+                <debug>0</debug>
+                <sort_order>10</sort_order>
+                <group>qasimha</group>
+                <paymentInfoKeys>
+                    qasimha_order_id,qasimha_status,qasimha_fulfilled_at,qasimha_refunded_amount
+                </paymentInfoKeys>
+                <privateInfoKeys>qasimha_return_token,qasimha_payment_url</privateInfoKeys>
+            </qasimha>
+        </payment>
+    </default>
+</config>

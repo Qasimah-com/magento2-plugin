@@ -1,0 +1,7 @@
+/Test              export-ignore
+/dev               export-ignore
+/.gitattributes    export-ignore
+/.gitignore        export-ignore
+/phpcs.xml.dist    export-ignore
+/phpunit.xml.dist  export-ignore
+/REVIEW.md         export-ignore
