@@ -37,8 +37,8 @@ Recommended, Optional) are defined in [Integration requirements](../../docs/inte
 
 ## Install
 
-The module (`qasimha/module-payment`) and the SDK (`qasimha/php-sdk`) are **not yet on Packagist
-or the Adobe Commerce Marketplace**, so `composer require qasimha/module-payment` on its own fails.
+The module (`qasimha/magento2`) and the SDK (`qasimha/sdk`) are **not yet on Packagist
+or the Adobe Commerce Marketplace**, so `composer require qasimha/magento2` on its own fails.
 Install both from your copy of this repository through Composer path repositories.
 
 1. Put your copy of this repository on the Magento server, for example in
@@ -52,7 +52,7 @@ Install both from your copy of this repository through Composer path repositorie
        {
            "type": "path",
            "url": "/opt/qasimha-integrations/sdks/php",
-           "options": { "symlink": false, "versions": { "qasimha/php-sdk": "0.1.0" } }
+           "options": { "symlink": false, "versions": { "qasimha/sdk": "0.1.0" } }
        },
        {
            "type": "path",
@@ -66,7 +66,7 @@ Install both from your copy of this repository through Composer path repositorie
 3. From the Magento root:
 
    ```bash
-   composer require qasimha/module-payment:1.0.0
+   composer require qasimha/magento2:1.0.0
    bin/magento module:enable Qasimha_Payment
    bin/magento setup:upgrade
    bin/magento setup:di:compile
@@ -77,8 +77,8 @@ Install both from your copy of this repository through Composer path repositorie
 `setup:upgrade` creates one table, `qasimha_webhook_event`, which remembers processed webhook
 deliveries.
 
-To update later, replace the repository copy and run `composer update qasimha/module-payment
-qasimha/php-sdk`, then the `bin/magento` commands above.
+To update later, replace the repository copy and run `composer update qasimha/magento2
+qasimha/sdk`, then the `bin/magento` commands above.
 
 ## Configure
 

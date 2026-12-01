@@ -1,5 +1,5 @@
 {
-    "name": "qasimha/module-payment",
+    "name": "qasimha/magento2",
     "description": "Qasimha pay-in-instalments payment method for Magento Open Source and Adobe Commerce 2.4.4+: hosted checkout, webhooks, refunds and on-site instalment messaging.",
     "type": "magento2-module",
     "version": "1.0.0",
@@ -19,7 +19,7 @@
     "require": {
         "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
         "ext-json": "*",
-        "qasimha/php-sdk": "*"
+        "qasimha/sdk": "*"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",

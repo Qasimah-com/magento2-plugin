@@ -8,10 +8,10 @@ Development section; results as of 2026-09-25 are at the end.
 
 | Item | How it is met |
 |---|---|
-| `composer.json` | `name` `qasimha/module-payment`, `type` `magento2-module`, `version` 1.0.0 (the Marketplace requires it; Packagist would not), `license` MIT, PSR-4 autoload `Qasimha\Payment\` with `registration.php` in `files`. Requires `php`, `ext-json` and `qasimha/php-sdk`; the Magento framework is supplied by the installation. |
+| `composer.json` | `name` `qasimha/magento2`, `type` `magento2-module`, `version` 1.0.0 (the Marketplace requires it; Packagist would not), `license` MIT, PSR-4 autoload `Qasimha\Payment\` with `registration.php` in `files`. Requires `php`, `ext-json` and `qasimha/sdk`; the Magento framework is supplied by the installation. |
 | `registration.php` / `etc/module.xml` | Standard registration; `sequence` on Magento_Sales, Magento_Payment, Magento_Checkout, Magento_Catalog, Magento_Csp. No `setup_version`; schema is declarative. |
 | Declarative schema | `etc/db_schema.xml` + `etc/db_schema_whitelist.json` for `qasimha_webhook_event` (primary key on the event id, index on the order reference). No InstallSchema/UpgradeSchema. |
-| Distribution | Tests, dev tooling, this file and the PHPCS/PHPUnit configuration are `export-ignore`d in `.gitattributes`. The SDK path repository in `composer.json` is for development inside this repository. Neither package is on Packagist yet; until it is, merchants install both through path repositories (README, "Install"). A Marketplace release resolves `qasimha/php-sdk` from Packagist. |
+| Distribution | Tests, dev tooling, this file and the PHPCS/PHPUnit configuration are `export-ignore`d in `.gitattributes`. The SDK path repository in `composer.json` is for development inside this repository. Neither package is on Packagist yet; until it is, merchants install both through path repositories (README, "Install"). A Marketplace release resolves `qasimha/sdk` from Packagist. |
 
 ## Coding standard (MEQP2 / Magento2 ruleset)
 
@@ -61,5 +61,5 @@ composer test : OK (62 tests, 146 assertions)
 composer cs   : 0 errors, 0 warnings (Magento2 ruleset, magento/magento-coding-standard 41)
 composer lint : php -l: 70 files checked, 0 with errors
 composer validate --no-check-publish : valid (warnings: version field present, which the
-                Marketplace requires; unbound "*" constraint on qasimha/php-sdk, pinned at release)
+                Marketplace requires; unbound "*" constraint on qasimha/sdk, pinned at release)
 ```
