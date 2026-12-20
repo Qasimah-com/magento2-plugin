@@ -6,7 +6,7 @@ All notable changes to this module are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-09-25
+## [0.1.0] - 2026-09-25
 
 ### Added
 

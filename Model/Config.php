@@ -14,7 +14,7 @@ use Magento\Store\Model\ScopeInterface;
 class Config
 {
     public const METHOD_CODE = 'qasimha';
-    public const MODULE_VERSION = '1.0.0';
+    public const MODULE_VERSION = '0.1.0';
     public const ENVIRONMENT_SANDBOX = 'sandbox';
     public const ENVIRONMENT_PRODUCTION = 'production';
     public const LANGUAGE_ARABIC = 'ar';

@@ -66,7 +66,7 @@ Install both from your copy of this repository through Composer path repositorie
 3. From the Magento root:
 
    ```bash
-   composer require qasimha/magento2:1.0.0
+   composer require qasimha/magento2:0.1.0
    bin/magento module:enable Qasimha_Payment
    bin/magento setup:upgrade
    bin/magento setup:di:compile
