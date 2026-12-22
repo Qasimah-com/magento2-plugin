@@ -85,7 +85,7 @@ class SessionRequestBuilderTest extends TestCase
         self::assertSame('Building 4, Floor 2', $body['shippingAddress']['line2']);
         self::assertSame('SA', $body['shippingAddress']['countryCode']);
         self::assertSame('+966512345678', $body['shippingAddress']['phoneNumber']);
-        self::assertSame('pay_by_instalments', $body['paymentType']);
+        self::assertArrayNotHasKey('paymentType', $body);
     }
 
     public function testFractionalQuantityIsSentAsOneUnitAtTheRowTotal(): void

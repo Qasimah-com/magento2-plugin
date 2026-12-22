@@ -1,6 +1,6 @@
 # Magento Marketplace technical review checklist
 
-How `Qasimha_Payment` 1.0.0 meets each item of the Marketplace technical review and the
+How `Qasimha_Payment` 0.1.0 meets each item of the Marketplace technical review and the
 security requirements every Qasimha package meets (`../../SECURITY.md`). Verification commands are in the README's
 Development section; results as of 2026-09-25 are at the end.
 
@@ -8,7 +8,7 @@ Development section; results as of 2026-09-25 are at the end.
 
 | Item | How it is met |
 |---|---|
-| `composer.json` | `name` `qasimha/magento2`, `type` `magento2-module`, `version` 1.0.0 (the Marketplace requires it; Packagist would not), `license` MIT, PSR-4 autoload `Qasimha\Payment\` with `registration.php` in `files`. Requires `php`, `ext-json` and `qasimha/sdk`; the Magento framework is supplied by the installation. |
+| `composer.json` | `name` `qasimha/magento2`, `type` `magento2-module`, `version` 0.1.0 (the Marketplace requires it; Packagist would not), `license` MIT, PSR-4 autoload `Qasimha\Payment\` with `registration.php` in `files`. Requires `php`, `ext-json` and `qasimha/sdk`; the Magento framework is supplied by the installation. |
 | `registration.php` / `etc/module.xml` | Standard registration; `sequence` on Magento_Sales, Magento_Payment, Magento_Checkout, Magento_Catalog, Magento_Csp. No `setup_version`; schema is declarative. |
 | Declarative schema | `etc/db_schema.xml` + `etc/db_schema_whitelist.json` for `qasimha_webhook_event` (primary key on the event id, index on the order reference). No InstallSchema/UpgradeSchema. |
 | Distribution | Tests, dev tooling, this file and the PHPCS/PHPUnit configuration are `export-ignore`d in `.gitattributes`. The SDK path repository in `composer.json` is for development inside this repository. Neither package is on Packagist yet; until it is, merchants install both through path repositories (README, "Install"). A Marketplace release resolves `qasimha/sdk` from Packagist. |
